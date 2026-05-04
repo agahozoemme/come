@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAGE1</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #a9cc10, #1ec9fd, #9938f5);
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 50px 30px;
+        width: 420px;
+        border-radius: 20px;
+        text-align: center;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        color: white;
+    }
+
+    .container h1 {
+        font-size: 24px;
+        margin-bottom: 40px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 20px;
+        font-size: 20px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #00f2fe, #4facfe);
+        color: white;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        transform: scale(1.08);
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+    }
+
+    .arrow {
+        font-size: 28px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Click CONTINUE to join our website</h1>
+
+    <!-- BIG BUTTON WITH ARROW -->
+    <button class="btn" onclick="goNext()">
+        CONTINUE <span class="arrow">➡</span>
+    </button>
+</div>
+
+<script>
+function goNext() {
+    window.location.href = "PROJECT1.html"; // link to your signup page
+}
+</script>
+
+</body>
+</html>

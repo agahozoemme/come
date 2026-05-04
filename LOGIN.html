@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+h2 {
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #00f2fe, #4facfe);
+    color: white;
+    cursor: pointer;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 10px;
+}
+a {
+    color: #00f2fe;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Login</h2>
+
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+
+    <!-- 🔗 LOGIN BUTTON LINKED TO PAGE1 -->
+    <button onclick="goPage1()">Login</button>
+    
+    <div class="footer">
+        Don't have an account?
+        <!-- 🔗 LINK BACK TO SIGNUP -->
+        <a href="SIGN UP.html">Sign Up</a>
+    </div>
+</div>
+
+<script>
+function goPage1() {
+    window.location.href = "page1.html";
+}
+</script>
+
+</body>
+</html>

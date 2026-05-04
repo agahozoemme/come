@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+<meta charset="UTF-8">
+<title>TEXT TO SPEECH</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #91a9bd;
+        text-align: center;
+        padding: 30px;
+    }
+    .Speaker-container {
+            background: #bee9fd;
+            border-radius: 12px;
+            box-shadow: 0 25px 45px rgb(5, 200, 250);
+            width: 100%;
+            max-width: 1000px;
+            padding: 45px 40px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+    textarea {
+        background: #f0ffaf;
+        width: 80%;
+        height: 120px;
+        padding: 10px;
+        font-size: 16px;
+    }
+    .Speaker-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .Speaker-header h1 {
+            color: #444444;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .Speaker-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+    select, button {
+        margin: 10px;
+        padding: 10px;
+        font-size: 16px;
+    }
+    .Speaker-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #5a1313;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .Speaker-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .Speaker-btn:active {
+            transform: translateY(0);
+        }
+
+    button {
+        cursor: pointer;
+        border: none;
+        background: #5a70aa;
+        color: rgb(171, 209, 128);
+        border-radius: 5px;
+    }
+    .social-Speaker {
+            display: flex;
+            gap: 12px;
+        }
+
+    button:hover {
+        background: #f000f8;
+    }
+    
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        backdrop-filter: blur(8px);
+        padding: 15px 40px;
+        background: #4fb7e8;
+    }
+    nav a {
+        margin-left: 20px;
+        text-decoration: none;
+        color: white;
+        transition: 0.3s;
+    }
+    nav a:hover {
+       color: #00f2fe;
+    }
+
+    footer {
+        padding: 15px;
+        background: #0bc087;
+        border-radius: 0px;
+        box-shadow: 0 25px 45px rgb(62, 217, 223);
+        text-align: center;
+        width: 100%;
+        max-width: 1300px;
+        margin-top: 40px;
+    }
+</style>
+</head>
+<body><center>
+    <header>
+        <h1>TEXT TO SPEECH</h1><br><br>
+        <NAV>
+            <a href="HOME.html">HOME</a>
+            <a href="ABOUT.html">ABOUT</a>
+            <a href="HELP.html">HELP</a>
+            <a href="CONTACT.html">CONTACT</a>
+        </NAV>
+    </header>
+<BR><BR>
+     <div class="Speaker-container">
+        <div class="Speaker-header">
+            <h1>🔊 Text-to-Speech Reader</h1>
+            <p><b>HY! Type your text and let the system speak</b></p>
+        </div>
+     <div>
+        <textarea id="text" placeholder="Enter text here..."></textarea><br>
+
+<select id="voices"></select><br>
+
+<button onclick="speakText()">Speak</button>
+<button onclick="pauseText()">Pause</button>
+<button onclick="resumeText()">Resume</button>
+<button onclick="stopText()">Stop</button>
+
+    </div>
+     </div>
+     <footer>
+        <p>© copylight 2026 JIMMY AIME DEVELOPER. All rights reserved.</p>
+     </footer>
+<script>
+    const textInput = document.getElementById("text");
+    const voiceSelect = document.getElementById("voices");
+
+    let speech = new SpeechSynthesisUtterance();
+    let voices = [];
+
+    function loadVoices() {
+        voices = speechSynthesis.getVoices();
+        voiceSelect.innerHTML = "";
+
+        voices.forEach((voice, index) => {
+            const option = document.createElement("option");
+            option.value = index;
+            option.textContent = voice.name + " (" + voice.lang + ")";
+            voiceSelect.appendChild(option);
+        });
+    }
+
+    speechSynthesis.onvoiceschanged = loadVoices;
+
+    function speakText() {
+        speech.text = textInput.value;
+        speech.voice = voices[voiceSelect.value];
+        speechSynthesis.speak(speech);
+    }
+
+    function pauseText() {
+        speechSynthesis.pause();
+    }
+
+    function resumeText() {
+        speechSynthesis.resume();
+    }
+
+    function stopText() {
+        speechSynthesis.cancel();
+    }
+
+    loadVoices();
+</script>
+</center>
+</body>
+</html>

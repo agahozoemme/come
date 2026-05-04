@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Page</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1f1c2c, #4facfe);
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(8px);
+}
+
+header h1 {
+    font-size: 22px;
+}
+
+nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00f2fe;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+.container {
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    width: 400px;
+}
+
+.container h2 {
+    margin-bottom: 15px;
+}
+
+.container p {
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    margin: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.signup {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+}
+
+.login {
+    background: linear-gradient(135deg, #00f2fe, #4facfe);
+    color: white;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.info-text {
+    margin-top: 20px;
+    text-align: center;
+    max-width: 400px;
+    font-size: 15px;
+    opacity: 0.85;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0,0,0,0.3);
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Website</h1>
+    <nav>
+        <a href="SIGN UP.html">Sign Up</a>
+        <a href="LOGIN.html">Login</a>
+    </nav>
+</header>
+<br>
+<div class="main">
+
+    <div class="container">
+        <!--<marquee behavior="scroll" direction="left">-->
+        <h1>WELCOME TO <b>🔊 TEXT-TO-SPEECH READER</b></h1><br><br><br>
+        <!--</marquee>-->
+        <p><b>Start your journey with us by creating an account or logging in.</b></p>
+
+        <button class="btn signup" onclick="goSignup()">SIGN UP</button>
+        <button class="btn login" onclick="goLogin()">LOGIN</button>
+    </div>
+
+    <div class="info-text">
+        <p>
+            To continue interacting with our website, please choose one of the options above.
+            If you are new, click <b>Sign Up</b> to create your account. If you already have
+            an account, click <b>Login</b> to access your dashboard and explore all features.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 My Website | Designed by Jimmy Aime Developer</p>
+</footer>
+
+<script>
+function goSignup() {
+    window.location.href = "SIGN UP.html";
+}
+
+function goLogin() {
+    window.location.href = "lOGIN.html";
+}
+</script>
+
+</body>
+</html>

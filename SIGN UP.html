@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Signup</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background:#5fa3d1;
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc,#00f2fe,#d0f83e);
+    color: white;
+    cursor: pointer;
+}
+
+.footer {
+      text-align: center;
+    margin-top: 10px;
+}
+a {
+    color: #00f2fe;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Sign Up</h2>
+
+    <input type="text" placeholder="Full Name"required>
+    <input type="email" placeholder="Email"required>
+    <input type="password" placeholder="Password"required>
+    <input type="password" placeholder="Confirm Password"required>
+
+    <!-- 🔗 BUTTON NOW GOES TO PAGE1 -->
+    <button onclick="goPage1()">Sign Up</button>
+    <div class="footer">
+        Already have an account?
+        <!-- 🔗 LINK TO LOGIN PAGE -->
+        <a href="lOGIN.html">Login</a>
+    </div>
+</div>
+
+<script>
+function goPage1() {
+    window.location.href = "page1.html";
+}
+</script>
+
+</body>
+</html>
